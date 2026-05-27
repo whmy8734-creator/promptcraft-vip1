@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PromptCraft VIP | 2026 Cinematic AI Suite</title>
+
+  <!-- Google Fonts: Poppins + Inter (Ultra-Luxury Modern) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- TailwindCSS CDN + core -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons (Premium) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ---------- CINEMATIC ULTRA-LUXURY CUSTOM STYLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 10% 20%, rgba(10, 10, 12, 1) 0%, #020202 100%);
+      color: #f0f0f0;
+      overflow-x: hidden;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Deep Glassmorphic Core */
+    .glass-royal {
+      background: rgba(15, 15, 20, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border-radius: 2rem;
+    }
+
+    /* Golden Neon Glow effect */
+    .gold-glow-text {
+      text-shadow: 0 0 12px rgba(212, 175, 55, 0.7), 0 0 25px rgba(212, 175, 55, 0.3);
+    }
+
+    .gold-border-glow {
+      border-color: rgba(212, 175, 55, 0.6);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.4), inset 0 0 8px rgba(212, 175, 55, 0.2);
+    }
+
+    /* Animated gradient button */
+    .btn-luxury {
+      background: linear-gradient(105deg, #d4af37 0%, #f8e3a0 40%, #d4af37 100%);
+      background-size: 200% auto;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 25px -8px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-luxury:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 30px 45px -15px rgba(212, 175, 55, 0.5), 0 0 0 2px rgba(212, 175, 55, 0.3);
+      background-position: right center;
+    }
+
+    /* Style Cards animations */
+    .style-card-premium {
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      cursor: pointer;
+      background: rgba(20, 20, 28, 0.5);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 1.75rem;
+    }
+
+    .style-card-premium:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 25px 40px -12px rgba(212, 175, 55, 0.3), 0 0 20px rgba(212, 175, 55, 0.2);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .style-card-premium.active {
+      border-color: #d4af37;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.05));
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Upload Zone (Golden Dotted + Drag & Drop) */
+    .upload-zone-premium {
+      border: 2px dashed rgba(212, 175, 55, 0.65);
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+      border-radius: 2rem;
+      cursor: pointer;
+    }
+
+    .upload-zone-premium:hover {
+      border-color: #d4af37;
+      background: rgba(212, 175, 55, 0.08);
+      transform: scale(0.99);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.3);
+    }
+
+    .upload-zone-premium.dragover {
+      border-style: solid;
+      background: rgba(212, 175, 55, 0.12);
+      transform: scale(0.98);
+    }
+
+    /* image preview golden ring */
+    .image-preview-ring {
+      border-radius: 1.25rem;
+      border: 2px solid #d4af37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3), 0 15px 35px rgba(0, 0, 0, 0.5);
+      max-height: 190px;
+      width: auto;
+      object-fit: cover;
+    }
+
+    /* scrollbar luxury */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f0f12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4af37;
+      border-radius: 12px;
+    }
+
+    /* RTL Fine Tuning */
+    body[dir="rtl"] .flex-row-reverse-rtl {
+      flex-direction: row-reverse;
+    }
+    body[dir="rtl"] .text-right-rtl {
+      text-align: right;
+    }
+    body[dir="rtl"] .space-left-rtl {
+      padding-right: 0.5rem;
+    }
+    .transition-rtl {
+      transition: all 0.2s;
+    }
+  </style>
+</head>
+<body class="antialiased" dir="ltr">
+
+  <div class="max-w-6xl mx-auto px-5 py-8 md:py-12 relative z-10">
+    
+    <!-- HEADER : BRAND + VIP + LANGUAGE DROPDOWN -->
+    <div class="flex flex-wrap items-center justify-between gap-6 mb-16">
+      <!-- Brand -->
+      <div class="flex items-center gap-5">
+        <div class="w-16 h-16 rounded-2xl glass-royal flex items-center justify-center shadow-2xl gold-border-glow">
+          <i data-lucide="sparkles" class="w-7 h-7 text-yellow-500"></i>
+        </div>
+        <div>
+          <h1 class="text-3xl md:text-4xl font-black tracking-tight gold-glow-text">PromptCraft <span class="text-yellow-500">VIP</span></h1>
+          <p class="text-[11px] tracking-[0.3em] uppercase text-yellow-500/70 font-semibold mt-1">CINEMATIC AI GENERATOR</p>
+        </div>
+      </div>
+
+      <!-- Language VIP Selector -->
+      <div class="relative">
+        <button id="langBtn" class="glass-royal flex items-center gap-3 px-5 py-3 rounded-2xl text-sm font-medium transition-all hover:border-yellow-500/50">
+          <i data-lucide="languages" class="w-4 h-4"></i>
+          <span id="currentLangText">English</span>
+          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        </button>
+        <div id="langDropdown" class="absolute top-full mt-3 right-0 w-52 glass-royal rounded-2xl overflow-hidden hidden z-50 flex-col backdrop-blur-2xl border border-yellow-500/20">
+          <button data-lang="en" class="lang-option text-left px-5 py-3 hover:bg-yellow-500/10 transition-colors">🇬🇧 English</button>
+          <button data-lang="fr" class="lang-option text-left px-5 py-3 hover:bg-yellow-500/10 transition-colors">🇫🇷 Français</button>
+          <button data-lang="es" class="lang-option text-left px-5 py-3 hover:bg-yellow-500/10 transition-colors">🇪🇸 Español</button>
+          <button data-lang="ar" class="lang-option text-left px-5 py-3 hover:bg-yellow-500/10 transition-colors">🇸🇦 العربية</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO Cinematic -->
+    <div class="text-center mb-12">
+      <h2 id="heroTitle" class="text-5xl md:text-7xl font-black tracking-tighter leading-[1.2] mb-5">Craft <span class="text-yellow-500 gold-glow-text">Luxury AI</span> Prompts</h2>
+      <p id="heroDesc" class="text-white/60 max-w-2xl mx-auto text-base md:text-lg font-light">Generate cinematic Midjourney prompts with premium visual intelligence, image-to-image support, and ultra-luxury aesthetics crafted for global creators.</p>
+    </div>
+
+    <!-- Product Name Input -->
+    <div class="glass-royal p-6 md:p-8 mb-7">
+      <div class="flex items-center gap-3 text-yellow-500 mb-4">
+        <i data-lucide="package" class="w-5 h-5"></i>
+        <span id="productLabel" class="font-semibold tracking-wide">Product Name</span>
+      </div>
+      <input type="text" id="productInput" placeholder="e.g., Rolex Daytona, LV Trunk, Diamond Perfume" class="w-full bg-black/40 border border-yellow-500/20 rounded-2xl px-6 py-5 outline-none focus:border-yellow-500/70 transition-all text-white placeholder:text-white/30">
+    </div>
+
+    <!-- ADVANCED IMAGE UPLOAD ZONE (Drag & Drop + preview) -->
+    <div class="glass-royal p-6 md:p-8 mb-7">
+      <div class="flex items-center gap-3 text-yellow-500 mb-4">
+        <i data-lucide="image-plus" class="w-5 h-5"></i>
+        <span id="uploadLabel" class="font-semibold">Upload Product Image</span>
+      </div>
+      <!-- DROP ZONE -->
+      <div id="uploadZone" class="upload-zone-premium w-full p-8 flex flex-col items-center justify-center text-center gap-5 transition-all">
+        <i data-lucide="cloud-upload" class="w-12 h-12 text-yellow-500/80"></i>
+        <h3 id="uploadTitle" class="text-xl font-semibold">Drag & Drop or Click to Upload</h3>
+        <p id="uploadDesc" class="text-white/50 text-sm max-w-md">Upload your product image locally to instantly preview it with premium cinematic styling.</p>
+        <input type="file" id="imageFileInput" accept="image/jpeg,image/png,image/webp,image/jpg" class="hidden">
+      </div>
+      <!-- Live Preview Container -->
+      <div id="previewContainer" class="mt-6 hidden flex justify-center items-center relative">
+        <div class="relative inline-block">
+          <img id="productPreviewImg" class="image-preview-ring max-w-full max-h-[220px] object-contain rounded-xl" alt="Product preview">
+          <button id="removeImageBtn" class="absolute -top-3 -right-3 bg-black/70 backdrop-blur-md rounded-full p-2 border border-yellow-500/50 text-yellow-500 transition hover:scale-105">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photography Styles Grid -->
+    <div class="glass-royal p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 text-yellow-500 mb-6">
+        <i data-lucide="gem" class="w-5 h-5"></i>
+        <span id="styleLabel" class="font-semibold">Photography Styles</span>
+      </div>
+      <div id="stylesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+
+    <!-- Generate Button -->
+    <button id="generateBtn" class="btn-luxury w-full py-6 rounded-2xl text-black font-black text-lg tracking-wide transition-all duration-300 flex items-center justify-center gap-3">
+      <i data-lucide="wand-2" class="w-5 h-5"></i>
+      <span id="generateText">✨ Generate VIP Prompt</span>
+    </button>
+
+    <!-- Output Section -->
+    <div class="glass-royal p-6 md:p-8 mt-8">
+      <div class="flex justify-between items-center flex-wrap gap-3 mb-4">
+        <div class="flex items-center gap-2 text-yellow-500">
+          <i data-lucide="crown" class="w-5 h-5"></i>
+          <span id="outputLabel" class="font-semibold">Generated Prompt</span>
+        </div>
+        <button id="copyBtn" class="px-5 py-2 rounded-xl border border-yellow-500/40 text-yellow-500 hover:bg-yellow-500/10 transition text-sm font-medium">Copy Prompt</button>
+      </div>
+      <textarea id="output" readonly rows="6" class="w-full bg-black/40 border border-yellow-500/15 rounded-2xl p-5 text-white/90 outline-none resize-none font-mono text-sm leading-relaxed" placeholder="Your premium Midjourney prompt will appear here..."></textarea>
+    </div>
+
+    <footer class="text-center text-white/30 text-sm mt-12">
+      <p id="footerText">Crafted for premium AI creators, luxury agencies, and next‑gen investors.</p>
+    </footer>
+  </div>
+
+  <script>
+    // ==============================
+    // 1. STYLES DATA (Premium Image + Prompt mapping)
+    // ==============================
+    const styleData = [
+      { id: 'marble', icon: 'gem', nameEn: 'Marble Studio', nameFr: 'Studio Marbre', nameEs: 'Estudio Mármol', nameAr: 'استوديو الرخام', descEn: 'Elegant white marble luxury', descFr: 'Marbre élégant', descEs: 'Mármol elegante', descAr: 'رخام أنيق فاخر', promptTemplate: 'ultra luxury {product}, pristine white marble surface, cinematic reflections, soft studio lighting, premium commercial photography, ultra realistic, 8k, hyper detailed' },
+      { id: 'velvet', icon: 'crown', nameEn: 'Velvet Royale', nameFr: 'Velours Royal', nameEs: 'Terciopelo Real', nameAr: 'مخمل ملكي', descEn: 'Dark velvet cinematic', descFr: 'Velours sombre', descEs: 'Terciopelo oscuro', descAr: 'مخمل داكن سينمائي', promptTemplate: 'royal {product} on dark velvet, dramatic shadows, opulent atmosphere, luxury product photography, cinematic lighting, 8k ultra realistic' },
+      { id: 'gold', icon: 'sun', nameEn: 'Golden Hour', nameFr: 'Heure Dorée', nameEs: 'Hora Dorada', nameAr: 'الساعة الذهبية', descEn: 'Warm golden luxury', descFr: 'Chaleureux doré', descEs: 'Oro cálido', descAr: 'ذهبي دافئ', promptTemplate: 'golden hour luxury {product}, warm cinematic sunlight, golden reflections, premium editorial photography, bokeh background, 8k' },
+      { id: 'neon', icon: 'sparkles', nameEn: 'Cyber Neon', nameFr: 'Néon Cyber', nameEs: 'Neón Ciber', nameAr: 'نيون مستقبلي', descEn: 'Futuristic cyberpunk', descFr: 'Cyberpunk futuriste', descEs: 'Cyberpunk futurista', descAr: 'سايبربانك مستقبلي', promptTemplate: 'futuristic {product}, neon reflections, cyberpunk atmosphere, cinematic contrast, luxury tech aesthetic, ultra realistic, 8k, neon glow' }
+    ];
+
+    // ==============================
+    // 2. FULL DICTIONARY (EN, FR, ES, AR with RTL support)
+    // ==============================
+    const dict = {
+      en: {
+        current: 'English', heroTitle: 'Craft <span class="text-yellow-500 gold-glow-text">Luxury AI</span> Prompts', heroDesc: 'Generate cinematic Midjourney prompts with premium visual intelligence, image-to-image support, and ultra-luxury aesthetics crafted for global creators.',
+        productLabel: 'Product Name', productPlaceholder: 'Enter luxury product name...', uploadLabel: 'Upload Product Image',
+        uploadTitle: 'Drag & Drop or Click to Upload', uploadDesc: 'Upload your product image locally to instantly preview it with premium cinematic styling.',
+        styleLabel: 'Photography Styles', generateText: '✨ Generate VIP Prompt', outputLabel: 'Generated Prompt', copyBtn: 'Copy Prompt', copiedMsg: 'Copied!',
+        alertProduct: 'Please enter the product name.', alertStyle: 'Please select a photography style.',
+        footerText: 'Crafted for premium AI creators, luxury agencies, and next‑gen investors.', removeImg: 'Remove'
+      },
+      fr: {
+        current: 'Français', heroTitle: 'Créez des <span class="text-yellow-500 gold-glow-text">Prompts IA</span> de Luxe', heroDesc: 'Générez des prompts Midjourney cinématographiques avec support image-to-image et esthétique ultra-premium.',
+        productLabel: 'Nom du Produit', productPlaceholder: 'Entrez le produit de luxe...', uploadLabel: 'Image Produit',
+        uploadTitle: 'Glissez-déposez ou cliquez', uploadDesc: 'Téléchargez l’image pour un aperçu instantané premium.',
+        styleLabel: 'Styles Photo', generateText: '✨ Générer Prompt VIP', outputLabel: 'Prompt Généré', copyBtn: 'Copier', copiedMsg: 'Copié !',
+        alertProduct: 'Veuillez entrer le nom du produit.', alertStyle: 'Sélectionnez un style photo.',
+        footerText: 'Conçu pour créateurs IA et agences de luxe.', removeImg: 'Retirer'
+      },
+      es: {
+        current: 'Español', heroTitle: 'Crea <span class="text-yellow-500 gold-glow-text">Prompts IA</span> de Lujo', heroDesc: 'Genera prompts cinematográficos de Midjourney con soporte imagen a imagen y estética ultra lujosa.',
+        productLabel: 'Nombre del Producto', productPlaceholder: 'Ingrese producto de lujo...', uploadLabel: 'Subir Imagen',
+        uploadTitle: 'Arrastra o Haz Clic', uploadDesc: 'Sube tu imagen para vista previa premium.',
+        styleLabel: 'Estilos Fotográficos', generateText: '✨ Generar Prompt VIP', outputLabel: 'Prompt Generado', copyBtn: 'Copiar', copiedMsg: '¡Copiado!',
+        alertProduct: 'Ingrese el nombre del producto.', alertStyle: 'Seleccione un estilo.',
+        footerText: 'Diseñado para creadores de IA y agencias de lujo.', removeImg: 'Eliminar'
+      },
+      ar: {
+        current: 'العربية', heroTitle: 'اصنع <span class="text-yellow-500 gold-glow-text">برومبتات ذكاء اصطناعي</span> فاخرة', heroDesc: 'أنشئ برومبتات Midjourney سينمائية احترافية بدعم الصور والتصميم الفاخر.',
+        productLabel: 'اسم المنتج', productPlaceholder: 'أدخل اسم المنتج الفاخر...', uploadLabel: 'رفع صورة المنتج',
+        uploadTitle: 'اسحب الصورة أو اضغط للرفع', uploadDesc: 'قم برفع صورة المنتج ليتم عرضها فوراً داخل معاينة احترافية متوهجة.',
+        styleLabel: 'أنماط التصوير', generateText: '✨ توليد برومبت VIP', outputLabel: 'البرومبت الناتج', copyBtn: 'نسخ', copiedMsg: 'تم النسخ!',
+        alertProduct: 'يرجى كتابة اسم المنتج.', alertStyle: 'يرجى اختيار نمط تصوير.',
+        footerText: 'مصمم لصناع المحتوى الفاخر ووكالات الذكاء الاصطناعي العالمية.', removeImg: 'إزالة'
+      }
+    };
+
+    // ==============================
+    // 3. GLOBAL VARIABLES & DOM
+    // ==============================
+    let currentLang = 'en';
+    let selectedStyleId = 'marble';   // default style
+    let uploadedImageBase64 = null;    // store local base64 for reference
+
+    // DOM elements
+    const langBtn = document.getElementById('langBtn');
+    const langDropdown = document.getElementById('langDropdown');
+    const currentLangText = document.getElementById('currentLangText');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroDesc = document.getElementById('heroDesc');
+    const productLabel = document.getElementById('productLabel');
+    const productInput = document.getElementById('productInput');
+    const uploadLabel = document.getElementById('uploadLabel');
+    const uploadTitle = document.getElementById('uploadTitle');
+    const uploadDesc = document.getElementById('uploadDesc');
+    const styleLabel = document.getElementById('styleLabel');
+    const generateTextSpan = document.getElementById('generateText');
+    const outputLabel = document.getElementById('outputLabel');
+    const copyBtn = document.getElementById('copyBtn');
+    const footerText = document.getElementById('footerText');
+    const outputTextarea = document.getElementById('output');
+    const generateBtn = document.getElementById('generateBtn');
+    const uploadZone = document.getElementById('uploadZone');
+    const imageFileInput = document.getElementById('imageFileInput');
+    const previewContainer = document.getElementById('previewContainer');
+    const productPreviewImg = document.getElementById('productPreviewImg');
+    const removeImageBtn = document.getElementById('removeImageBtn');
+    const stylesGrid = document.getElementById('stylesGrid');
+
+    // ==============================
+    // 4. RENDER STYLES BASED ON CURRENT LANGUAGE
+    // ==============================
+    function renderStyles() {
+      stylesGrid.innerHTML = '';
+      styleData.forEach(style => {
+        let displayName = '';
+        let displayDesc = '';
+        if (currentLang === 'en') { displayName = style.nameEn; displayDesc = style.descEn; }
+        else if (currentLang === 'fr') { displayName = style.nameFr; displayDesc = style.descFr; }
+        else if (currentLang === 'es') { displayName = style.nameEs; displayDesc = style.descEs; }
+        else { displayName = style.nameAr; displayDesc = style.descAr; }
+
+        const card = document.createElement('div');
+        card.className = `style-card-premium p-5 text-center transition-all ${selectedStyleId === style.id ? 'active' : ''}`;
+        card.innerHTML = `
+          <div class="flex justify-center mb-4"><i data-lucide="${style.icon}" class="w-10 h-10 text-yellow-500"></i></div>
+          <h4 class="font-bold text-xl mb-1">${displayName}</h4>
+          <p class="text-white/50 text-sm">${displayDesc}</p>
+        `;
+        card.addEventListener('click', () => {
+          selectedStyleId = style.id;
+          renderStyles();
+          lucide.createIcons();
+        });
+        stylesGrid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // ==============================
+    // 5. UPDATE FULL UI LANGUAGE & RTL
+    // ==============================
+    function updateLanguage(lang) {
+      currentLang = lang;
+      const t = dict[lang];
+      currentLangText.innerText = t.current;
+      heroTitle.innerHTML = t.heroTitle;
+      heroDesc.innerText = t.heroDesc;
+      productLabel.innerText = t.productLabel;
+      productInput.placeholder = t.productPlaceholder;
+      uploadLabel.innerText = t.uploadLabel;
+      uploadTitle.innerText = t.uploadTitle;
+      uploadDesc.innerText = t.uploadDesc;
+      styleLabel.innerText = t.styleLabel;
+      generateTextSpan.innerText = t.generateText;
+      outputLabel.innerText = t.outputLabel;
+      copyBtn.innerText = t.copyBtn;
+      footerText.innerText = t.footerText;
+      
+      // handle RTL
+      if (lang === 'ar') {
+        document.body.setAttribute('dir', 'rtl');
+        document.documentElement.setAttribute('lang', 'ar');
+      } else {
+        document.body.setAttribute('dir', 'ltr');
+        document.documentElement.setAttribute('lang', lang);
+      }
+      renderStyles(); // re-render styles with new language names
+    }
+
+    // ==============================
+    // 6. IMAGE UPLOAD + Drag & Drop + Preview
+    // ==============================
+    function handleImageUpload(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        uploadedImageBase64 = e.target.result;
+        productPreviewImg.src = uploadedImageBase64;
+        previewContainer.classList.remove('hidden');
+        lucide.createIcons();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    uploadZone.addEventListener('click', () => imageFileInput.click());
+    imageFileInput.addEventListener('change', (e) => {
+      if (e.target.files.length) handleImageUpload(e.target.files[0]);
+    });
+
+    // Drag & drop events
+    uploadZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadZone.classList.add('dragover');
+    });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+    uploadZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) handleImageUpload(file);
+      else alert('Please drop an image file');
+    });
+
+    removeImageBtn.addEventListener('click', () => {
+      uploadedImageBase64 = null;
+      previewContainer.classList.add('hidden');
+      productPreviewImg.src = '';
+      imageFileInput.value = '';
+    });
+
+    // ==============================
+    // 7. SMART GENERATOR (Image-to-Image ready)
+    // ==============================
+    function generatePrompt() {
+      const t = dict[currentLang];
+      const productName = productInput.value.trim();
+      if (!productName) {
+        alert(t.alertProduct);
+        return;
+      }
+      if (!selectedStyleId) {
+        alert(t.alertStyle);
+        return;
+      }
+      const selectedStyle = styleData.find(s => s.id === selectedStyleId);
+      let basePrompt = selectedStyle.promptTemplate.replace('{product}', productName);
+      
+      // EXTRA: IMAGE-TO-IMAGE PREMIUM LOGIC
+      let finalPrompt = '';
+      if (uploadedImageBase64) {
+        // professional Midjourney image2image reference: we add placeholder or mention for high-end workflow
+        finalPrompt = `[Image Reference: user uploaded product visual] → ${basePrompt}, image-to-image prompt, preserve exact product shape, premium commercial lighting, ultra HD, cinematic composition --ar 4:5 --stylize 700`;
+      } else {
+        finalPrompt = `${basePrompt}, cinematic ultra-detailed, luxury award-winning photography, 8k, hyperealistic, global campaign quality --ar 4:5 --stylize 650`;
+      }
+      outputTextarea.value = finalPrompt;
+    }
+
+    generateBtn.addEventListener('click', generatePrompt);
+
+    // ==============================
+    // 8. COPY TO CLIPBOARD
+    // ==============================
+    copyBtn.addEventListener('click', async () => {
+      if (!outputTextarea.value.trim()) return;
+      await navigator.clipboard.writeText(outputTextarea.value);
+      const original = copyBtn.innerText;
+      copyBtn.innerText = dict[currentLang].copiedMsg;
+      setTimeout(() => { copyBtn.innerText = dict[currentLang].copyBtn; }, 2000);
+    });
+
+    // ==============================
+    // 9. LANGUAGE DROPDOWN TOGGLE
+    // ==============================
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langDropdown.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.lang-option').forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        const langValue = opt.getAttribute('data-lang');
+        updateLanguage(langValue);
+        langDropdown.classList.add('hidden');
+      });
+    });
+    document.addEventListener('click', () => {
+      langDropdown.classList.add('hidden');
+    });
+
+    // ==============================
+    // 10. INITIALIZE EVERYTHING
+    // ==============================
+    function init() {
+      updateLanguage('en');
+      renderStyles();
+      lucide.createIcons();
+      selectedStyleId = 'marble';
+      renderStyles();
+      lucide.createIcons();
+    }
+    init();
+  </script>
+</body>
+                                            </html>
